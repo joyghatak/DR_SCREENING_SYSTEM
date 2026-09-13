@@ -1,0 +1,244 @@
+{
+  "grading_validation": {
+    "split": "validation",
+    "n": 502,
+    "accuracy": 0.7430278884462151,
+    "balanced_accuracy": 0.6723750420365231,
+    "macro_precision": 0.6223015873015874,
+    "macro_recall": 0.6723750420365231,
+    "macro_f1": 0.6313469437375454,
+    "weighted_f1": 0.7496472362337322,
+    "cohen_kappa_quadratic": 0.8572909507314812,
+    "per_class": {
+      "No DR": {
+        "precision": 0.9555555555555556,
+        "recall": 0.9148936170212766,
+        "f1": 0.9347826086956522,
+        "support": 235
+      },
+      "Mild NPDR": {
+        "precision": 0.4523809523809524,
+        "recall": 0.7916666666666666,
+        "f1": 0.5757575757575758,
+        "support": 48
+      },
+      "Moderate NPDR": {
+        "precision": 0.75,
+        "recall": 0.5492957746478874,
+        "f1": 0.6341463414634146,
+        "support": 142
+      },
+      "Severe NPDR": {
+        "precision": 0.42857142857142855,
+        "recall": 0.6176470588235294,
+        "f1": 0.5060240963855421,
+        "support": 34
+      },
+      "Proliferative DR": {
+        "precision": 0.525,
+        "recall": 0.4883720930232558,
+        "f1": 0.5060240963855421,
+        "support": 43
+      }
+    },
+    "confusion_matrix": [
+      [
+        215,
+        18,
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        38,
+        7,
+        0,
+        0
+      ],
+      [
+        7,
+        25,
+        78,
+        20,
+        12
+      ],
+      [
+        0,
+        0,
+        6,
+        21,
+        7
+      ],
+      [
+        0,
+        3,
+        11,
+        8,
+        21
+      ]
+    ],
+    "referable_dr": {
+      "accuracy": 0.9123505976095617,
+      "sensitivity": 0.8401826484018264,
+      "specificity": 0.9681978798586572,
+      "precision": 0.9533678756476683,
+      "f1": 0.8932038834951456,
+      "roc_auc": 0.9805573035158204,
+      "pr_auc": 0.9755483366301663
+    }
+  },
+  "grading_idrid_independent_test": {
+    "split": "IDRiD_independent_test",
+    "n": 103,
+    "accuracy": 0.4368932038834951,
+    "balanced_accuracy": 0.5220236961181233,
+    "macro_precision": 0.4516634593713701,
+    "macro_recall": 0.5220236961181233,
+    "macro_f1": 0.4198104899528049,
+    "weighted_f1": 0.44302902181856146,
+    "cohen_kappa_quadratic": 0.5446047345948813,
+    "per_class": {
+      "No DR": {
+        "precision": 0.6470588235294118,
+        "recall": 0.3235294117647059,
+        "f1": 0.43137254901960786,
+        "support": 34
+      },
+      "Mild NPDR": {
+        "precision": 0.15384615384615385,
+        "recall": 0.8,
+        "f1": 0.25806451612903225,
+        "support": 5
+      },
+      "Moderate NPDR": {
+        "precision": 0.5555555555555556,
+        "recall": 0.3125,
+        "f1": 0.4,
+        "support": 32
+      },
+      "Severe NPDR": {
+        "precision": 0.5172413793103449,
+        "recall": 0.7894736842105263,
+        "f1": 0.625,
+        "support": 19
+      },
+      "Proliferative DR": {
+        "precision": 0.38461538461538464,
+        "recall": 0.38461538461538464,
+        "f1": 0.38461538461538464,
+        "support": 13
+      }
+    },
+    "confusion_matrix": [
+      [
+        11,
+        14,
+        4,
+        5,
+        0
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        6,
+        10,
+        5,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        15,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        4,
+        5
+      ]
+    ],
+    "referable_dr": {
+      "accuracy": 0.7864077669902912,
+      "sensitivity": 0.796875,
+      "specificity": 0.7692307692307693,
+      "precision": 0.85,
+      "f1": 0.8225806451612903,
+      "roc_auc": 0.8689903846153846,
+      "pr_auc": 0.9256491380274819
+    }
+  },
+  "cross_dataset": [
+    {
+      "dataset": "APTOS (val subset)",
+      "accuracy": 0.759090909090909,
+      "balanced_accuracy": 0.6657100802831833,
+      "macro_f1": 0.6341085849474324,
+      "kappa": 0.8621018023800698,
+      "referable_sensitivity": 0.8571428571428571,
+      "referable_specificity": 0.9651162790697675
+    },
+    {
+      "dataset": "IDRiD (val subset)",
+      "accuracy": 0.6290322580645161,
+      "balanced_accuracy": 0.7095238095238096,
+      "macro_f1": 0.5963636363636364,
+      "kappa": 0.8164620938628159,
+      "referable_sensitivity": 0.7567567567567568,
+      "referable_specificity": 1.0
+    },
+    {
+      "dataset": "IDRiD (official independent test)",
+      "accuracy": 0.4368932038834951,
+      "balanced_accuracy": 0.5220236961181233,
+      "macro_f1": 0.4198104899528049,
+      "kappa": 0.5446047345948813,
+      "referable_sensitivity": 0.796875,
+      "referable_specificity": 0.7692307692307693
+    }
+  ],
+  "lesion_segmentation": null,
+  "vessel_segmentation": {
+    "dice": 0.23339132964611053,
+    "iou": 0.1335189938545227,
+    "sensitivity": 0.3097134530544281,
+    "specificity": 0.8666622042655945,
+    "accuracy": 0.8186126947402954
+  },
+  "localization": null,
+  "calibration": {
+    "temperature": 0.7968497276306152,
+    "raw_ece": 0.0838577756843719,
+    "calibrated_ece": 0.03190780131227942
+  },
+  "performance_profile": {
+    "parameters_total": 4013953,
+    "parameters_trainable": 3162145,
+    "model_size_mb": 15.312015533447266,
+    "gpu": {
+      "device": "cuda",
+      "mean_latency_ms": 11.557400779856835,
+      "std_latency_ms": 1.7370072905292573,
+      "p95_latency_ms": 12.799854799050081,
+      "images_per_second": 86.52464503462407
+    },
+    "gpu_memory_allocated_mb": 74.64990234375,
+    "gpu_memory_reserved_mb": 294.0,
+    "cpu": {
+      "device": "cpu",
+      "mean_latency_ms": 35.69952899979398,
+      "std_latency_ms": 1.0373038507685277,
+      "p95_latency_ms": 37.511719498797895,
+      "images_per_second": 28.011574046418673
+    }
+  }
+}

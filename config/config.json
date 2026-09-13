@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "image_size": 224,
+  "segmentation_size": 256,
+  "localization_size": 224,
+  "batch_size": 16,
+  "seg_batch_size": 8,
+  "vessel_batch_size": 4,
+  "loc_batch_size": 16,
+  "num_workers": 2,
+  "pin_memory": true,
+  "persistent_workers": true,
+  "epochs_classifier_head": 6,
+  "epochs_classifier_finetune": 10,
+  "epochs_segmentation": 30,
+  "epochs_vessel": 40,
+  "epochs_localization": 30,
+  "lr_head": 0.001,
+  "lr_finetune": 0.0001,
+  "lr_segmentation": 0.0003,
+  "lr_vessel": 0.0003,
+  "lr_localization": 0.001,
+  "weight_decay": 0.0001,
+  "early_stopping_patience": 7,
+  "grad_clip_norm": 1.0,
+  "referable_dr_threshold": 2,
+  "channels_last": true,
+  "num_classes": 5,
+  "class_names": [
+    "No DR",
+    "Mild NPDR",
+    "Moderate NPDR",
+    "Severe NPDR",
+    "Proliferative DR"
+  ],
+  "lesion_names": [
+    "MA",
+    "HE",
+    "EX",
+    "SE"
+  ],
+  "kaggle_handles": {
+    "aptos": "mariaherrerot/aptos2019",
+    "idrid": "aaryapatel98/indian-diabetic-retinopathy-image-dataset",
+    "drive": "andrewmvd/drive-digital-retinal-images-for-vessel-extraction"
+  },
+  "iqa_thresholds": {
+    "sharpness_min_acceptable": 25.0,
+    "sharpness_min_good": 60.0,
+    "brightness_low": 40.0,
+    "brightness_high": 210.0,
+    "min_fov_ratio": 0.25,
+    "clip_fraction_max": 0.05
+  }
+}
