@@ -23,38 +23,52 @@ The application analyses a single RGB fundus photograph through a staged screeni
 
 ## Screening workflow
 
-```text
-RGB fundus photograph
-        |
-        v
-Image quality assessment
-(heuristics + optional ResNet18)
-        |
-        v
-Conditional image enhancement
-        |
-        v
-EfficientNet-B0 grading (5 classes)
-        |
-        v
-Temperature-scaled probabilities
-        |
-        +-------------------------------+
-        |                               |
-        v                               v
-Referable-DR risk summary        Grad-CAM explanation
-        |                               |
-        +---------------+---------------+
-                        |
-                        v
-       Optional lesion / vessel segmentation
-       and optic-disc / fovea localisation
-                        |
-                        v
-              Markdown / JSON report
+The workflow below follows the project architecture illustration. It describes the complete intended screening journey, from fundus-image intake to reporting and system-level simulation. **It is an architecture overview, not a claim that every illustrated stage is currently integrated into the Streamlit application.** The implementation notes after the diagram distinguish the modules present in this repository from integration-level outputs.
+
+```mermaid
+flowchart TD
+    A["Fundus image"] --> B["1. Image Quality Assessment (IQA)"]
+    B -->|Good enough| D["3. Preprocessed fundus"]
+    B -->|Poor quality| C["2. Enhancement if needed"]
+    C --> C2["Quality re-check"]
+    C2 -->|Acceptable| D
+    C2 -->|Unacceptable| R["Recapture image"]
+    D --> E["4A. Anatomical localisation<br/>Optic disc (OD) and fovea"]
+    D --> F["4B. Lesion segmentation<br/>MA, HE, EX, SE"]
+    D --> G["4C. DR grade classification<br/>Grades 0–4"]
+    E --> H["5. Multi-modal fusion"]
+    F --> H
+    G --> H
+    H --> I["6. Explainability<br/>Grad-CAM and lesion evidence"]
+    I --> J["7. Confidence calibration"]
+    J --> K["8. Automated screening report"]
+    K --> L["9. Telemedicine output"]
+    L --> M["10. Simulink integration<br/>System modelling and workflow simulation"]
 ```
 
-The pipeline is implemented in `src/pipeline.py`. The application calls `screen_fundus_image()` and loads model weights through `ModelRegistry` in `src/model_loader.py`.
+### Stage-by-stage workflow
+
+1. **Fundus image input** — receive the retinal fundus photograph for screening.
+2. **Image Quality Assessment (IQA)** — assess blur, exposure, and illumination to decide whether the image is suitable for analysis.
+3. **Conditional enhancement** — when image quality is poor, apply the illustrated enhancement steps: CLAHE contrast enhancement, illumination normalisation, and non-local-means denoising. Re-check quality; an image that remains unacceptable should be recaptured rather than passed forward.
+4. **Preprocessing and multi-task analysis** — resize/crop and normalise the accepted image, then perform the three analysis tasks shown in the architecture:
+   - **Anatomical localisation:** optic-disc (OD) and fovea localisation.
+   - **Lesion segmentation:** microaneurysms (MA), haemorrhages (HE), hard exudates (EX), and soft exudates (SE).
+   - **DR grade classification:** Grade 0 (No DR), Grade 1 (Mild NPDR), Grade 2 (Moderate NPDR), Grade 3 (Severe NPDR), and Grade 4 (Proliferative DR).
+5. **Multi-modal fusion** — combine the outputs from localisation, lesion segmentation, and grading at the decision level, as represented in the architecture.
+6. **Explainability** — provide Grad-CAM visualisation and lesion evidence to help reviewers inspect the model output. Grad-CAM is a model-visualisation aid, not proof of clinical reasoning.
+7. **Confidence calibration** — apply probability calibration and present a calibrated confidence estimate. Calibration does not guarantee correctness or clinical reliability.
+8. **Automated report** — assemble patient/image information, the predicted DR grade, confidence, lesion summary, and a recommendation for professional review.
+9. **Telemedicine output** — the illustrated target workflow includes generating a shareable PDF report and secure transfer for remote specialist review.
+10. **Simulink integration** — the architecture illustration also includes system-level workflow modelling, simulation, and performance evaluation.
+
+### Implementation boundary
+
+The repository contains code and checkpoints for image-quality assessment, conditional preprocessing, five-class EfficientNet-B0 grading, Grad-CAM, temperature scaling, optional lesion/vessel segmentation, optional optic-disc/fovea localisation, and Markdown/JSON reporting. The modules are not necessarily all active in every application run.
+
+The architecture illustration also depicts multi-modal decision fusion, a PDF/secure telemedicine hand-off, and Simulink integration. These should be treated as **workflow/integration targets**, not as verified deployed features of the current Streamlit application. In particular, the repository's recorded metrics do not include lesion-segmentation or localisation scores, and the vessel-segmentation result is limited. See [Recorded evaluation](#recorded-evaluation) and [Limitations and responsible use](#limitations-and-responsible-use).
+
+The current code pipeline entry point is `screen_fundus_image()` in `src/pipeline.py`; model weights are resolved through `ModelRegistry` in `src/model_loader.py`.
 
 ## Grading classes
 
