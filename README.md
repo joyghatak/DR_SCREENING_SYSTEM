@@ -1,6 +1,8 @@
-# AI Diabetic Retinopathy Screening System (Local Streamlit App)
+# AI Diabetic Retinopathy Screening Prototype
 
-A production-grade, local medical-AI Streamlit application for automated Diabetic Retinopathy (DR) screening, explainable risk assessment, lesion detection, vessel segmentation, and anatomical landmark localization.
+A local Streamlit research and demonstration application exploring diabetic-retinopathy image grading, image-quality assessment, lesion and vessel segmentation, anatomical landmark localization, and explainability.
+
+> **Research and educational use only.** This software is not a medical device, has not been established as clinically validated by this repository documentation, and must not be used to diagnose, triage, or make treatment decisions. Outputs require independent review by qualified clinicians. Do not upload identifiable patient data to public demos.
 
 ---
 
